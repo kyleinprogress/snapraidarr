@@ -1,0 +1,30 @@
+[general]
+lock_directory = /app/locks
+max_runtime_hours = 12
+
+[snapraid]
+executable = /usr/local/bin/snapraid
+config_file = /etc/snapraid.conf
+run_scrub = true
+scrub_percentage = 5
+scrub_age = 10
+
+[safety]
+max_deleted_files = 50
+max_deleted_percentage = 5.0
+
+[logging]
+log_file = /app/logs/snapraidarr.log
+log_level = INFO
+max_log_size_mb = 10
+backup_count = 5
+
+[email]
+enabled = false
+
+[webhooks]
+enabled = true
+timeout = 30
+pre_run_urls = http://localhost:7878/api/v3/system/shutdown?apikey=YOUR_KEY,https://hc-ping.com/your-uuid/start
+post_run_success_urls = http://localhost:7878/api/v3/system/restart?apikey=YOUR_KEY,https://hc-ping.com/your-uuid
+post_run_fail_urls = http://localhost:7878/api/v3/system/restart?apikey=YOUR_KEY,https://hc-ping.com/your-uuid/fail

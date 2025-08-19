@@ -1,0 +1,16 @@
+# SnapRAID configuration file
+parity /mnt/parity1/snapraid.parity
+2-parity /mnt/parity2/snapraid.2-parity
+
+content /var/snapraid.content
+content /mnt/disk1/snapraid.content
+content /mnt/disk2/snapraid.content
+
+data d1 /mnt/disk1
+data d2 /mnt/disk2
+data d3 /mnt/disk3
+
+exclude *.tmp
+exclude *.temp
+exclude Thumbs.db
+exclude .DS_Store

@@ -1,0 +1,50 @@
+version: '3.8'
+
+services:
+  snapraidarr:
+    build: .
+    container_name: snapraidarr
+    restart: unless-stopped
+
+    volumes:
+      # Mount your data drives (adjust paths as needed)
+      - /mnt/disk1:/mnt/disk1:rw
+      - /mnt/disk2:/mnt/disk2:rw
+      - /mnt/disk3:/mnt/disk3:rw
+      - /mnt/parity1:/mnt/parity1:rw
+      - /mnt/parity2:/mnt/parity2:rw
+
+      # Configuration, logs, and locks
+      - ./config:/app/config:rw
+      - ./logs:/app/logs:rw
+      - ./locks:/app/locks:rw
+
+      # SnapRAID config file
+      - ./snapraid.conf:/etc/snapraid.conf:ro
+
+    # Network mode for accessing local services (Radarr/Sonarr)
+    network_mode: host
+
+    # Environment variables (optional)
+    environment:
+      - TZ=America/New_York
+      - PYTHONUNBUFFERED=1
+
+    # Don't auto-start, we'll use cron or manual execution
+    profiles:
+      - manual
+
+  # Optional: Cron scheduler container
+  snapraidarr-cron:
+    image: alpine:latest
+    container_name: snapraidarr-cron
+    restart: unless-stopped
+
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - ./crontab:/etc/crontabs/root:ro
+
+    command: crond -f -l 2
+
+    depends_on:
+      - snapraidarr
